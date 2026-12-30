@@ -16,7 +16,7 @@ The objective of this project is to:
 - Generate insights that could support revenue optimization and customer targeting
 
 Target Variable: 
--`booking_complete` (1 = booking completed, 0 = not completed)
+- `booking_complete` (1 = booking completed, 0 = not completed)
 
 ## Dataset
 - Approx. 50,000 airline customer booking records
@@ -33,7 +33,7 @@ The original dataset provided in the simulation is not included in this reposito
 ## Methodology
 1. Exploratory Data Analysis (EDA)
 2. Data preprocessing and feature engineering
-   - Handling missing values
+   - Checking for missing values
    - One-hot encoding categorical variables
    - Stratified train-test split
 3. Model Development
@@ -47,12 +47,12 @@ The original dataset provided in the simulation is not included in this reposito
 ---
 
 ## Results
-The Random Forest model demonstrated strong predictive performance in identifying booking completion patterns.
+The model ranks customers reasonably well (ROC AUC 0.79), but it finds only 13% of completed bookings at the default cut-off. Accuracy is 85%, but only 15% of customers completed a booking, so always predicting "not completed" would score the same.
 
 Key insights include:
-- Certain booking channels significantly influence completion rates
-- Trip-related variables play a strong role in predicting customer behaviour
-- Feature importance analysis reveals actionable drivers of conversion
+- The features the model relied on most were how far ahead the customer booked, length of stay and flight hour
+- Booking from Australia was the next most important feature
+- Feature importance shows what the model used, not the direction of an effect or its cause
 
 ---
 
@@ -60,7 +60,7 @@ Key insights include:
 
 british-airways-booking-prediction
 - customer_buying_behaviour.ipynb
-- customer_booking_prediction.pptx
+- Customer booking prediction.pptx
 - requirements.txt
 - README.md
 
